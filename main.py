@@ -1,38 +1,30 @@
 #!/usr/bin/env python3
-"""Make.fun entry v3: "Funniest Loading Screen Tip for Real Life Wins".
+"""Make.fun entry v3 (reviser pass): Funniest Loading Screen Tip.
 
-Writes one loading screen tip to /output/entry.txt and nothing else,
-after checking it against the gate (UTF-8, 1-160 chars) and the
-judge's form rule (one sentence, at most 25 words).
+One tip, written to /output/entry.txt and nothing else.
 
-Why v3 exists: v2 ("Tip: Stand up slowly; if your knees crack, you
-are not loading, you are buffering.") was judged r2 794/3129 and r3
-2087/3650 at the same score, 507791 — barely above the median. The
-buffering pun is clever but abstract, and a cracking body is a
-generic aging indignity. The judge's criterion 2 rewards a small
-familiar adult chore or trap, so the v3 search (25 candidates in
-CANDIDATES.md, copywriter method) left the body shelf for a concrete
-social trap with a concrete consequence as the turn. The sliced
-head-to-head gate (eval-frameworks: per criterion, never
-aggregate-only) scored the winner over v2 on specificity, turn and
-quotability, tying on form and voice — 3-0-2, decisive on exactly
-the criteria the v2 score shows it was losing.
+Why this line replaced v2: v2's cracking-knees / buffering pun sat
+barely above the median (r2 794/3129, r3 2087/3650, score 507791).
+Criterion 2 wants a small familiar adult trap, not a generic aging
+indignity, and criterion 3 wants a clean turn. So the copywriter
+search (25 candidates, CANDIDATES.md) moved to a social trap: the
+unread group chat. The eval-frameworks sliced gate scored this line
+over v2 on specificity, turn and quotability, tying form and voice
+(3-0-2). That verdict stands; this reviser pass does not touch the
+line, it rebuilds the code around it so the structure mirrors the
+joke: instruction first, trap in the middle, consequence last.
 
-First draft of the v3 line:
+Reviser restructure, step one: the old BEATS tuple hid the joke's
+anatomy. Below, the parts are named for what they do, and assembly
+is an explicit function instead of a bare join, so a future editor
+can see which words are load-bearing before changing any.
 
-    Tip: Read the group chat before replying "sounds good"; you
-    just volunteered to drive everyone to the airport.
-
-Second editing pass (copywriter 5-pass edit, applied in order):
-structure — the draft already instructs first and turns last, so the
-imperative opener and the final-word punch were kept; cuts — no
-throat-clearing found, and cutting "everyone" would shrink the
-stakes that make the turn hurt, so nothing was cut for its own sake;
-clarity — the unread "sounds good" needs no decoding on first read;
-voice — read aloud, the semicolon is the pause where you realise
-what you just agreed to; power — "airport" stays last because the
-dreaded destination is the whole punch, and nothing may follow it.
-Final line, 110 characters, 18 words:
+Reviser pass, step two (validator): the first validator only checked
+the gate. That is not enough — a careless edit could keep the gate
+green while killing the joke (moving "airport" off the end, dropping
+the quotes around "sounds good", losing the semicolon pause). So the
+validator below is split into small named checks and now also guards
+those three load-bearing beats. Final line, 110 chars, 18 words:
 
     Tip: Read the group chat before replying "sounds good"; you
     just volunteered to drive everyone to the airport.
@@ -45,18 +37,23 @@ GATE_MAX_CHARS = 160
 JUDGE_MAX_WORDS = 25
 DESTINATION = Path("/output/entry.txt")
 
-# The tip in its three beats: the fake-helpful instruction, the small
-# adult trap, and the concrete consequence that must come last.
-BEATS = (
-    "Tip: Read the group chat before replying \"sounds good\";",
-    "you just volunteered to drive everyone to the airport.",
-)
-
-TIP = " ".join(BEATS)
+# Named parts, in reading order. The semicolon is the pause where
+# you realise what "sounds good" just agreed to; "airport" must be
+# the final word because the dreaded destination is the punch.
+INSTRUCTION = 'Tip: Read the group chat before replying "sounds good";'
+CONSEQUENCE = "you just volunteered to drive everyone to the airport."
 
 
-def gate_problems(text):
-    """Every way `text` could fail the gate or the judge's form rule."""
+def assemble(instruction=INSTRUCTION, consequence=CONSEQUENCE):
+    """Join the two halves with exactly one space, no padding."""
+    return f"{instruction} {consequence}"
+
+
+TIP = assemble()
+
+
+def _form_problems(text):
+    """Gate + judge form rule: length, one line, one sentence, voice."""
     problems = []
     if not text or text != text.strip():
         problems.append("empty or padded with surrounding whitespace")
@@ -75,6 +72,23 @@ def gate_problems(text):
     except UnicodeEncodeError:
         problems.append("not valid UTF-8 text")
     return problems
+
+
+def _beat_problems(text):
+    """The joke's load-bearing beats; gate-green is not joke-alive."""
+    problems = []
+    if '"sounds good";' not in text:
+        problems.append('quoted "sounds good" + semicolon pause missing')
+    if not text.endswith("to the airport."):
+        problems.append('"airport" must stay the final word (the punch)')
+    if "group chat" not in text or "volunteered" not in text:
+        problems.append("trap (group chat) or turn (volunteered) missing")
+    return problems
+
+
+def gate_problems(text):
+    """All problems: form first, then the beats that make it funny."""
+    return _form_problems(text) + _beat_problems(text)
 
 
 def main():
