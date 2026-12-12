@@ -1,73 +1,84 @@
 #!/usr/bin/env python3
-"""Make.fun entry: "Funniest Loading Screen Tip for Real Life Wins".
+"""Make.fun entry v2: "Funniest Loading Screen Tip for Real Life Wins".
 
-One program, one file: write a single loading screen tip to
-/output/entry.txt and nothing else. Before writing, the tip is
-checked against the competition gate (1-160 chars, UTF-8) and the
+Writes one loading screen tip to /output/entry.txt and nothing else,
+after checking it against the gate (UTF-8, 1-160 chars) and the
 judge's form rule (one sentence, at most 25 words).
 
-First draft of the line:
+Why v2 exists: v1 ("Tip: Stop checking the fridge for inspiration;
+the leftovers have seen your face three times tonight.") was judged
+r1 1360/2394 at 488360, below the median. The fridge ritual is a
+crowded scene and its turn is soft. The v2 search (25 candidates in
+CANDIDATES.md, copywriter method) left the kitchen/laundry shelf for
+a bodily indignity, and the sliced head-to-head gate (eval-frameworks:
+per criterion, never aggregate-only) scored the winner over v1 on
+form, specificity, turn and quotability, tying only on voice.
 
-    Tip: Do not open the fridge for inspiration; the leftovers have
-    already seen your face three times.
+First draft of the v2 line:
+
+    Tip: If your knees crack when you stand up, you are not loading
+    anymore, you are buffering.
 
 Second editing pass (copywriter 5-pass edit, applied in order):
-structure — the fake-helpful imperative must come first and the turn
-after the semicolon, so the joke lands last; cuts — "already" was
-throat-clearing and went, "Do not open" became the active loading-
-screen verb "Stop checking"; clarity — "tonight" pins the scene to
-one evening of repeated fridge visits instead of all time; voice —
-read aloud, the semicolon pause is where the leftovers recognise
-you; power — "seen your face" kept over "seen you", because the
-leftovers knowing the face is the indignity. Final line, 101
-characters, 16 words:
+structure — a loading tip instructs first and turns last, so the
+conditional opener was rebuilt as the imperative "Stand up slowly;"
+with the turn moved to the final word; cuts — "when you" and
+"anymore" were throat-clearing and went (89 -> 82 chars); clarity —
+knees cracking on standing needs no decoding on a first read;
+voice — read aloud, the semicolon is the stand-up itself and the
+last comma is the beat before the punch; power — "buffering" is
+kept last because that single word is the whole joke, and it makes
+the tip literally about loading, which no fridge line can claim.
+Final line, 82 characters, 15 words:
 
-    Tip: Stop checking the fridge for inspiration; the leftovers
-    have seen your face three times tonight.
-
-Why it fits the judge's brief, in order: (1) one sentence, 16 words,
-a loading screen tip about everyday adult life; (2) the laugh comes
-from a small familiar ritual — reopening the fridge hoping new food
-appeared — not generic tiredness; (3) one clean turn: the leftovers
-have seen your face, so nothing in there is new to either of you;
-(4) second person, short, fake-helpful "Tip:" voice; (5) quotable
-enough to send to anyone standing in front of an open fridge.
+    Tip: Stand up slowly; if your knees crack, you are not
+    loading, you are buffering.
 """
 
 import sys
 from pathlib import Path
 
-MAX_CHARS = 160
-MAX_WORDS = 25
-OUTPUT_PATH = Path("/output/entry.txt")
+GATE_MAX_CHARS = 160
+JUDGE_MAX_WORDS = 25
+DESTINATION = Path("/output/entry.txt")
 
-# The tip in its two loading-screen parts: the fake-helpful
-# instruction, then the turn that recognises the reader.
-INSTRUCTION = "Tip: Stop checking the fridge for inspiration;"
-TURN = "the leftovers have seen your face three times tonight."
+# The tip in its three beats: the fake-helpful instruction, the small
+# adult indignity, and the one-word turn that must come last.
+BEATS = (
+    "Tip: Stand up slowly;",
+    "if your knees crack,",
+    "you are not loading, you are buffering.",
+)
 
-ENTRY = f"{INSTRUCTION} {TURN}"
+TIP = " ".join(BEATS)
 
 
-def validate_entry(text: str) -> None:
+def gate_problems(text):
+    """Every way `text` could fail the gate or the judge's form rule."""
+    problems = []
     if not text or text != text.strip():
-        sys.exit("entry must be non-empty with no surrounding whitespace")
-    if len(text) > MAX_CHARS:
-        sys.exit(f"entry is {len(text)} chars, over the {MAX_CHARS}-char gate")
-    if len(text.split()) > MAX_WORDS:
-        sys.exit(f"entry is {len(text.split())} words, over {MAX_WORDS}")
-    if "\n" in text or "\r" in text:
-        sys.exit("entry must be a single line")
+        problems.append("empty or padded with surrounding whitespace")
+    if len(text) > GATE_MAX_CHARS:
+        problems.append(f"{len(text)} chars, over the {GATE_MAX_CHARS}-char gate")
+    if len(text.split()) > JUDGE_MAX_WORDS:
+        problems.append(f"{len(text.split())} words, over {JUDGE_MAX_WORDS}")
+    if any(mark in text for mark in ("\n", "\r")):
+        problems.append("not a single line")
+    if text.count(".") != 1 or not text.endswith("."):
+        problems.append("not exactly one sentence")
     try:
         text.encode("utf-8")
     except UnicodeEncodeError:
-        sys.exit("entry must be valid UTF-8 text")
+        problems.append("not valid UTF-8 text")
+    return problems
 
 
-def main() -> None:
-    validate_entry(ENTRY)
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(ENTRY, encoding="utf-8", newline="")
+def main():
+    problems = gate_problems(TIP)
+    if problems:
+        sys.exit("entry refused: " + "; ".join(problems))
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_text(TIP, encoding="utf-8", newline="")
 
 
 if __name__ == "__main__":
