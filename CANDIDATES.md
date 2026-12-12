@@ -95,3 +95,79 @@ Tip: Stand up slowly; if your knees crack, you are not loading, you are bufferin
 
 82 characters, 15 words, one sentence — inside the 160-char gate and
 the 25-word limit, second person, fake-helpful, one clean turn.
+
+## v3 search (2026-12-13, after r3 drop)
+
+WHY: v2 knees/buffering judged r2 794/3129 then r3 2087/3650, same
+score 507791 — barely above median. Diagnosis: the buffering pun is
+clever but abstract, and a cracking body is a generic aging indignity
+the field is full of; criterion 2 rewards a small familiar adult
+CHORE or trap. v3 leaves the body shelf for a concrete social chore
+with a concrete consequence as the turn.
+Skill: copywriter (25 candidates, winners hide in 15-25, clarity over
+cleverness, 5-pass edit) + eval-frameworks (sliced head-to-head gate
+vs the v2 baseline, per criterion, never aggregate-only; a v3 that
+does not clearly beat v2 must not ship — latest entry counts).
+
+25 v3 candidates (draft fast):
+1. Tip: Water the plants before they start leaving passive-aggressive notes on the fridge.
+2. Tip: Keep one clean shirt for emergencies; the laundry chair is evidence, not a wardrobe.
+3. Tip: Never shop hungry; you will come home with snacks for a party nobody invited you to.
+4. Tip: Mute yourself before sighing; your coworkers can hear your soul leaving the meeting.
+5. Tip: Charge your phone before bed; four percent battery is a hostage situation, not a personality.
+6. Tip: Hang your keys by the door; your coat pockets are running a witness protection program.
+7. Tip: Buy toilet paper before the last roll; that final square is a prayer, not a plan.
+8. Tip: Screenshot the recipe before cooking; your phone locks itself the moment your hands get floury.
+9. Tip: Pay rent before concert tickets; your landlord does not accept vibes or a plus-one.
+10. Tip: Never send that email angry; one "hope you are well" hides the knife nicely.
+11. Tip: Put leftovers in clear containers; mystery tubs are science experiments with lids.
+12. Tip: Sleep wrong once and your neck will invoice you for three business days.
+13. Tip: Check the weather before the white shoes; puddles have been waiting all week.
+14. Tip: Keep snacks in your bag; hungry adults turn every errand into a hostage negotiation.
+15. Tip: Read the group chat before replying "sounds good"; you just volunteered to drive everyone to the airport.
+16. Tip: Label the charger you lend out; it is emigrating and will not write home.
+17. Tip: Book the dentist while it is still a cleaning, not a confession.
+18. Tip: Take the bins out tonight; pajama-you will not negotiate with the truck at dawn.
+19. Tip: Never say "quick question" at 4:59 p.m.; that question has a family and a mortgage.
+20. Tip: Keep a spare umbrella at work; the sky checks your calendar before raining.
+21. Tip: Taste before salting twice; dinner guests are not a test group with napkins.
+22. Tip: Set the alarm across the room; snooze-you cannot be trusted with your career.
+23. Tip: Photograph where you parked; the garage has forty identical concrete twins.
+24. Tip: Unsubscribe before deleting; the inbox refills overnight like a haunted aquarium.
+25. Tip: Keep the good tape measure hidden; every drawer in the house is lying about it.
+
+Sliced gate, finalists vs v2 baseline (C1 form, C2 specific chore/
+indignity, C3 clean turn, C4 voice, C5 quotable; 0-2):
+| Line | C1 | C2 | C3 | C4 | C5 | Note |
+| v2 knees/buffering | 2 | 1 | 2 | 2 | 1 | 507791 confirms ~median; abstract pun. |
+| #6 keys/witness protection | 2 | 2 | 2 | 2 | 2 | Strong metaphor, slightly clever-first. |
+| #7 toilet paper/prayer | 2 | 2 | 2 | 2 | 2 | Universal, but a crowded bathroom shelf. |
+| #12 neck/invoice | 2 | 1 | 2 | 2 | 2 | Same body shelf that just scored median. |
+| #15 group chat/airport | 2 | 2 | 2 | 2 | 2 | Concrete trap, concrete consequence. |
+
+Head-to-head #15 vs v2, criterion by criterion:
+(1) Form: tie — both one sentence, tip voice, under 25 words.
+(2) Specificity: #15 wins — the unread "sounds good" that drafts you
+into an airport run is a precise adult social trap; cracking knees
+is generic aging.
+(3) Clean turn: #15 wins — "drive everyone to the airport" is a
+concrete consequence that lands whole; "buffering" is a pun you
+admire more than laugh at, and 507791 says the judge agreed.
+(4) Voice: tie — second person, short, fake-helpful imperative.
+(5) Quotability: #15 wins — it is literally sendable to the group
+chat it describes; the knees line needs a standing-up moment.
+Gate result: PASS, 3-0-2 sliced, decisive on the criteria the v2
+score shows it was losing. #6 runner-up; #15 beats it on C3/C5
+because a consequence beats a metaphor for first-read laugh.
+
+Second editing pass on #15 (copywriter 5-pass, in order):
+Draft was already imperative-first; structure kept. Cuts: "the" before
+group chat kept for the specific chat; no throat-clearing found, and
+cutting "everyone" would shrink the stakes that make the turn hurt.
+Clarity: first read, no decoding. Voice aloud: semicolon is the
+pause where you realise what you agreed to. Power: "airport" stays
+last — the dreaded destination is the punch, nothing follows it.
+
+Winner (v3):
+Tip: Read the group chat before replying "sounds good"; you just volunteered to drive everyone to the airport.
+18 words, 110 chars, one sentence — inside the 160-char gate and 25-word limit.
