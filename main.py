@@ -62,8 +62,10 @@ def gate_problems(text):
         problems.append(f"{len(text)} chars, over the {GATE_MAX_CHARS}-char gate")
     if len(text.split()) > JUDGE_MAX_WORDS:
         problems.append(f"{len(text.split())} words, over {JUDGE_MAX_WORDS}")
-    if any(mark in text for mark in ("\n", "\r")):
+    if any(mark in text for mark in ("\n", "\r", "\t")):
         problems.append("not a single line")
+    if not text.startswith("Tip: "):
+        problems.append("missing the loading-screen 'Tip:' voice")
     if text.count(".") != 1 or not text.endswith("."):
         problems.append("not exactly one sentence")
     try:
